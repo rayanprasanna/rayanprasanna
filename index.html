@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan Prasanna — Android Developer</title>
+<meta name="description" content="Solo Android developer from Sri Lanka. I design, build and ship production apps on Google Play with Kotlin and Jetpack Compose.">
+<link rel="canonical" href="https://rayanprasanna.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rayanprasanna.github.io/">
+<meta property="og:title" content="Rayan Prasanna — Android Developer">
+<meta property="og:description" content="Solo Android developer from Sri Lanka. I design, build and ship production apps on Google Play with Kotlin and Jetpack Compose.">
+<meta property="og:image" content="https://rayanprasanna.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rayan Prasanna",
+  "jobTitle": "Android Developer",
+  "url": "https://rayanprasanna.github.io/",
+  "email": "solo.valhallalabs@gmail.com",
+  "address": { "@type": "PostalAddress", "addressCountry": "LK" },
+  "sameAs": [
+    "https://github.com/rayanprasanna",
+    "https://play.google.com/store/apps/dev?id=6859693649606484837"
+  ]
+}
+</script>
+
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#101219;
+  --surface:#171A24;
+  --surface-2:#1F2331;
+  --line:#2A2F3E;
+  --text:#ECEAE4;
+  --muted:#969BAC;
+  --brass:#D9A44A;
+  --brass-soft:rgba(217,164,74,.14);
+
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+/* eyebrow: file-path style label, encodes site structure */
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 28px;
+}
+.eyebrow::before{content:"/";color:var(--brass);font-weight:500}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(16,18,25,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+.nav.is-stuck{border-bottom-color:var(--line)}
+.nav-in{
+  max-width:var(--maxw);margin:0 auto;padding:14px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.02em;
+}
+.brand-mark{
+  width:28px;height:28px;flex:none;
+  display:grid;place-items:center;
+  border:1px solid var(--brass);border-radius:7px;
+  color:var(--brass);font-weight:500;font-size:11px;
+}
+.brand-txt{color:var(--muted)}
+.nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:13px}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:640px){.nav-links{gap:18px}.brand-txt{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(48px,9vw,104px) 0 clamp(56px,8vw,96px)}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(32px,6vw,72px);
+  align-items:center;
+}
+.hero-name{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(52px,10vw,104px);
+  line-height:.92;
+  letter-spacing:-.035em;
+  margin:16px 0 0;
+}
+.hero-name span{display:block}
+.hero-name .n2{color:var(--brass)}
+.hero-role{
+  font-family:var(--mono);font-size:13px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin:0;
+}
+.hero-copy{
+  font-size:clamp(16px,1.9vw,19px);
+  color:#C3C6D2;max-width:44ch;margin:26px 0 0;
+}
+.hero-copy strong{color:var(--text);font-weight:600}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:10px;
+  font-family:var(--mono);font-size:13px;text-decoration:none;
+  border:1px solid var(--line);color:var(--text);
+  transition:transform .18s,border-color .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brass);border-color:var(--brass);color:#191308;font-weight:500}
+.btn-primary:hover{background:#E8B466;border-color:#E8B466}
+.btn-ghost:hover{border-color:var(--brass);background:var(--brass-soft)}
+.btn svg{width:15px;height:15px;flex:none}
+
+.stats{
+  display:flex;gap:clamp(24px,5vw,48px);
+  margin-top:44px;padding-top:26px;border-top:1px solid var(--line);
+}
+.stat-n{font-family:var(--display);font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat-l{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* ---------- poster card ----------
+   The store graphics already contain their own device mockups,
+   so these sit as flat cards; no second frame around them. */
+.poster{
+  position:relative;
+  width:100%;max-width:300px;margin-inline:auto;
+  aspect-ratio:9/16;
+  border-radius:20px;overflow:hidden;
+  background:#F2F6F2;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 60px -22px rgba(0,0,0,.85);
+}
+.poster img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;
+  opacity:0;transition:opacity .9s ease;
+}
+.poster img.on{opacity:1}
+
+.poster-cap{
+  margin-top:18px;text-align:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);
+}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+.dot.on{background:var(--brass);width:16px;border-radius:3px}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-visual{order:-1}
+  .poster{max-width:238px}
+}
+
+/* ---------- work ---------- */
+.work{padding:clamp(56px,8vw,96px) 0}
+.case-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px;justify-content:space-between}
+.case-title{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(32px,5.2vw,54px);line-height:1.02;letter-spacing:-.03em;margin:0;
+}
+.case-sub{font-family:var(--mono);font-size:13px;color:var(--brass);margin:10px 0 0}
+
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;
+  margin:36px 0 0;overflow:hidden;
+}
+.meta div{background:var(--bg);padding:16px 18px}
+.meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:7px 0 0;font-size:15px}
+
+.case-body{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,60px);margin-top:44px;
+}
+.case-body p{margin:0 0 16px;color:#C3C6D2}
+.case-body p:last-child{margin-bottom:0}
+@media(max-width:800px){.case-body{grid-template-columns:1fr}}
+
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.feat li{position:relative;padding-left:20px;font-size:15px;color:#C3C6D2}
+.feat li::before{
+  content:"";position:absolute;left:0;top:9px;width:6px;height:6px;
+  border-radius:2px;background:var(--brass);transform:rotate(45deg);
+}
+.feat b{color:var(--text);font-weight:600}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chip{
+  font-family:var(--mono);font-size:12px;
+  padding:6px 11px;border-radius:7px;
+  border:1px solid var(--line);color:var(--muted);
+}
+
+/* ---------- gallery ---------- */
+.gal{margin-top:clamp(48px,7vw,80px)}
+.gal-bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+.gal-hint{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rail{
+  display:flex;gap:20px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px var(--pad) 26px;
+  margin-inline:calc(-1 * var(--pad));
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.tour{
+  flex:none;width:200px;scroll-snap-align:center;
+  background:none;border:0;padding:0;margin:0;
+  text-align:left;cursor:zoom-in;color:inherit;font:inherit;
+}
+.tour-img{
+  border-radius:14px;overflow:hidden;background:#F2F6F2;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 16px 30px -16px rgba(0,0,0,.8);
+  transition:transform .22s;
+}
+.tour-img img{width:100%;height:auto;display:block}
+.tour:hover .tour-img,.tour:focus-visible .tour-img{transform:translateY(-5px)}
+.tour-cap{margin-top:12px;font-size:13px;line-height:1.45;color:var(--muted)}
+.tour-cap b{display:block;color:var(--text);font-weight:600;font-size:14px;margin-bottom:3px}
+
+/* ---------- lightbox ---------- */
+.lb{
+  position:fixed;inset:0;z-index:100;
+  display:none;place-items:center;
+  background:rgba(8,9,13,.94);backdrop-filter:blur(6px);
+  padding:24px;
+}
+.lb.open{display:grid}
+.lb img{max-height:86vh;width:auto;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.lb-close,.lb-prev,.lb-next{
+  position:absolute;background:rgba(255,255,255,.07);color:var(--text);
+  border:1px solid var(--line);border-radius:50%;
+  width:44px;height:44px;display:grid;place-items:center;
+  cursor:pointer;font-size:20px;line-height:1;font-family:var(--body);
+}
+.lb-close{top:20px;right:20px}
+.lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+.lb-next{right:16px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* ---------- toolkit ---------- */
+.kit{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+.kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(24px,4vw,44px)}
+.kit-h{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0 0 16px}
+.kit-list{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px;color:#C3C6D2}
+
+/* ---------- about ---------- */
+.about{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,60px)}
+.about-lead{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,2.9vw,30px);line-height:1.32;letter-spacing:-.02em;margin:0 0 24px;
+}
+.about-grid p{color:#C3C6D2;margin:0 0 15px}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:24px;align-self:start;
+}
+.card dl{margin:0;display:grid;gap:16px}
+.card dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card dd{margin:5px 0 0;font-size:15px}
+.card a{color:var(--brass);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.card a:hover{border-bottom-color:var(--brass)}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(64px,9vw,110px) 0;border-top:1px solid var(--line);text-align:center}
+.contact h2{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(30px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;
+}
+.contact p{color:var(--muted);max-width:46ch;margin:0 auto 34px}
+.mailto{
+  font-family:var(--mono);font-size:clamp(14px,2.2vw,20px);
+  color:var(--brass);text-decoration:none;
+  border-bottom:1px solid var(--brass-soft);padding-bottom:4px;
+  transition:border-color .2s;
+}
+.mailto:hover{border-bottom-color:var(--brass)}
+
+footer{border-top:1px solid var(--line);padding:26px 0}
+.foot-in{
+  max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+}
+.foot-in a{text-decoration:none;color:var(--muted)}
+.foot-in a:hover{color:var(--brass)}
+
+/* ---------- motion ---------- */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rise.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">RP</span>
+      <span class="brand-txt">solo-valhalla-labs</span>
+    </a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-role">Android Developer &middot; Sri Lanka</p>
+      <h1 class="hero-name"><span>Rayan</span><span class="n2">Prasanna</span></h1>
+      <p class="hero-copy">
+        I build Android apps on my own, end to end — <strong>design, Kotlin, backend, release</strong>.
+        Everything here is live on Google Play, not a prototype.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/dev?id=6859693649606484837" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8a1.3 1.3 0 0 0-.5 1v18.4a1.3 1.3 0 0 0 .5 1l10-10.2zM14.9 10.3 5.3 1.1l11.4 6.5zM5.3 22.9l9.6-9.2 1.8 2.7zM18.3 8.6l3.3 1.9a1.6 1.6 0 0 1 0 3l-3.3 1.9-2.4-3.4z"/></svg>
+          View on Google Play
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/rayanprasanna" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+
+      <div class="stats">
+        <div>
+          <div class="stat-n">1K+</div>
+          <div class="stat-l">Installs</div>
+        </div>
+        <div>
+          <div class="stat-n">5.0<span style="color:var(--brass)">&#9733;</span></div>
+          <div class="stat-l">Play rating</div>
+        </div>
+        <div>
+          <div class="stat-n">23</div>
+          <div class="stat-l">Languages</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="poster" id="heroPoster"></div>
+      <p class="poster-cap" id="heroCap">BMI Calculator &middot; Weight Tracker</p>
+      <div class="dots" id="heroDots"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="work wrap" id="work">
+  <p class="eyebrow rise">selected work</p>
+
+  <div class="case-head rise">
+    <div>
+      <h2 class="case-title">BMI Calculator</h2>
+      <p class="case-sub">dev.valhalla.bmicalculator</p>
+    </div>
+    <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=dev.valhalla.bmicalculator" target="_blank" rel="noopener">Open on Play &rarr;</a>
+  </div>
+
+  <dl class="meta rise">
+    <div><dt>Role</dt><dd>Solo — design &amp; build</dd></div>
+    <div><dt>Platform</dt><dd>Android 7.0+</dd></div>
+    <div><dt>Category</dt><dd>Health &amp; Fitness</dd></div>
+    <div><dt>Last shipped</dt><dd>August 2026</dd></div>
+  </dl>
+
+  <div class="case-body rise">
+    <div>
+      <p>
+        A body-mass-index tracker that grew into a small health companion. It started as a
+        single calculation screen and now covers daily habits — water, steps, sleep, breathing —
+        without losing the thing people came for: a straight answer in two taps.
+      </p>
+      <p>
+        I wrote every layer of it. Jetpack Compose UI with Material 3 and a hand-built theme
+        engine, Room and DataStore for local storage, WorkManager for reminders, and Health
+        Connect for step data. Camera-based heart rate uses CameraX. Revenue comes from AdMob
+        and a RevenueCat subscription that removes ads.
+      </p>
+      <p>
+        The most recent release cut the download to under half its previous size through R8
+        rules, unbundled ML Kit and bundle splits — a change users notice more than any feature.
+      </p>
+    </div>
+
+    <div>
+      <ul class="feat">
+        <li><b>Instant BMI</b> with an animated gauge and colour-coded WHO or DGE classification.</li>
+        <li><b>Ideal weight range</b> derived from height, age and gender, with progress tracking.</li>
+        <li><b>Health dashboard</b> — daily missions, water, steps, sleep and a Zen breathing screen.</li>
+        <li><b>Heart rate</b> measured through the camera using photoplethysmography.</li>
+        <li><b>Metric, imperial and stones</b>, plus 23 translated locales.</li>
+        <li><b>Charts drawn on Canvas</b> so history renders fast with no charting dependency.</li>
+      </ul>
+
+      <div class="chips">
+        <span class="chip">Kotlin</span>
+        <span class="chip">Jetpack Compose</span>
+        <span class="chip">Material 3</span>
+        <span class="chip">Coroutines / Flow</span>
+        <span class="chip">Room</span>
+        <span class="chip">DataStore</span>
+        <span class="chip">WorkManager</span>
+        <span class="chip">Health Connect</span>
+        <span class="chip">CameraX</span>
+        <span class="chip">ML Kit</span>
+        <span class="chip">AdMob</span>
+        <span class="chip">RevenueCat</span>
+        <span class="chip">Firebase</span>
+        <span class="chip">R8 / ProGuard</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gal">
+    <div class="gal-bar">
+      <p class="eyebrow" style="margin:0">feature tour</p>
+      <span class="gal-hint">Scroll &middot; tap to enlarge</span>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section class="kit wrap" id="toolkit">
+  <p class="eyebrow rise">toolkit</p>
+  <div class="kit-grid rise">
+    <div>
+      <h3 class="kit-h">Android</h3>
+      <ul class="kit-list">
+        <li>Kotlin &amp; Java</li>
+        <li>Jetpack Compose, Material 3</li>
+        <li>Coroutines, Flow, ViewModel</li>
+        <li>Room, DataStore, WorkManager</li>
+        <li>CameraX, ML Kit, Health Connect</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="kit-h">Backend</h3>
+      <ul class="kit-list">
+        <li>Ktor, Spring Boot</li>
+        <li>PostgreSQL, MySQL, SQLite</li>
+        <li>REST API design</li>
+        <li>Firebase — Auth, FCM, Hosting</li>
+        <li>Vue.js admin panels</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="kit-h">Ship &amp; operate</h3>
+      <ul class="kit-list">
+        <li>Play Console releases &amp; policy</li>
+        <li>Linux, Nginx, systemd</li>
+        <li>DigitalOcean deployment</li>
+        <li>Git, GitHub Actions</li>
+        <li>AdMob &amp; RevenueCat monetisation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <p class="eyebrow rise">about</p>
+  <div class="about-grid rise">
+    <div>
+      <p class="about-lead">
+        I like the part of the job most people skip — the release notes, the crash logs,
+        the 4&nbsp;MB you can still shave off a bundle.
+      </p>
+      <p>
+        I work solo under the name Solo Valhalla Labs, which means I do the whole loop myself:
+        sketch the screens, write the Kotlin, stand up the backend, handle the store listing,
+        then read the reviews and go again.
+      </p>
+      <p>
+        Alongside my own apps I take contract work on Java and Spring Boot systems, mostly
+        distribution and inventory platforms with real data behind them. I'm currently moving
+        deeper into cloud and DevOps — the infrastructure side of shipping, rather than just
+        the app on top of it.
+      </p>
+    </div>
+
+    <div class="card">
+      <dl>
+        <dt>Based in</dt>
+        <dd>Nugegoda, Sri Lanka &middot; UTC+5:30</dd>
+
+        <dt>Publishing as</dt>
+        <dd><a href="https://play.google.com/store/apps/dev?id=6859693649606484837" target="_blank" rel="noopener">Solo Valhalla Labs</a></dd>
+
+        <dt>Code</dt>
+        <dd><a href="https://github.com/rayanprasanna" target="_blank" rel="noopener">github.com/rayanprasanna</a></dd>
+
+        <dt>Open to</dt>
+        <dd>Android contracts, backend work, remote roles</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact">
+  <h2>Let's build something.</h2>
+  <p>Freelance work, a full-time role, or a question about one of the apps — email is the fastest way to reach me.</p>
+  <a class="mailto" href="mailto:solo.valhallalabs@gmail.com">solo.valhallalabs@gmail.com</a>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>&copy; <span id="yr">2026</span> Rayan Prasanna</span>
+    <span>Built by hand &middot; <a href="https://github.com/rayanprasanna/rayanprasanna.github.io" target="_blank" rel="noopener">source</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous screenshot">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" id="lbNext" aria-label="Next screenshot">&#8250;</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<script>
+/* -------------------------------------------------------------
+   Store graphics, in listing order. Each carries its own headline,
+   so the numbering below matches what is printed on the image.
+   Files live in assets/screens/ — NN.webp (large) and NN-sm.webp.
+------------------------------------------------------------- */
+var SHOTS = [
+  { f: "01", title: "BMI result",   note: "Instant score with a health interpretation" },
+  { f: "02", title: "Calculator",   note: "Weight, height, age and gender in one screen" },
+  { f: "03", title: "Statistics",   note: "Weight change and BMI trend over time" },
+  { f: "04", title: "Categories",   note: "WHO and DGE classification tables" },
+  { f: "05", title: "Meal plan",    note: "A seven-day plan built around your range" },
+  { f: "06", title: "Health tips",  note: "Diet and lifestyle advice per BMI band" },
+  { f: "07", title: "Water tracker", note: "Daily intake logging with reminders" },
+  { f: "08", title: "BMI trend",    note: "History records with average, min and max" }
+];
+function shotURL(i, small) {
+  return "assets/screens/" + SHOTS[i].f + (small ? "-sm" : "") + ".webp";
+}
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ---- hero cross-fade ---- */
+var poster = document.getElementById("heroPoster");
+var heroCap = document.getElementById("heroCap");
+var dotsBox = document.getElementById("heroDots");
+var heroImgs = [], dots = [], cur = 0;
+
+SHOTS.forEach(function (s, i) {
+  var im = document.createElement("img");
+  im.src = shotURL(i, false);
+  im.alt = "BMI Calculator — " + s.title;
+  im.loading = i === 0 ? "eager" : "lazy";
+  im.decoding = "async";
+  if (i === 0) im.className = "on";
+  poster.appendChild(im);
+  heroImgs.push(im);
+
+  var d = document.createElement("span");
+  d.className = "dot" + (i === 0 ? " on" : "");
+  dotsBox.appendChild(d);
+  dots.push(d);
+});
+heroCap.textContent = SHOTS[0].title;
+
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduced) {
+  setInterval(function () {
+    heroImgs[cur].classList.remove("on");
+    dots[cur].classList.remove("on");
+    cur = (cur + 1) % SHOTS.length;
+    heroImgs[cur].classList.add("on");
+    dots[cur].classList.add("on");
+    heroCap.textContent = SHOTS[cur].title;
+  }, 3400);
+}
+
+/* ---- feature tour rail ---- */
+var rail = document.getElementById("rail");
+SHOTS.forEach(function (s, i) {
+  var b = document.createElement("button");
+  b.className = "tour";
+  b.type = "button";
+  b.setAttribute("aria-label", "Enlarge: " + s.title);
+
+  var box = document.createElement("div");
+  box.className = "tour-img";
+  var im = document.createElement("img");
+  im.src = shotURL(i, true);
+  im.alt = "BMI Calculator — " + s.title;
+  im.width = 460; im.height = 818;
+  im.loading = "lazy";
+  im.decoding = "async";
+  box.appendChild(im);
+
+  var cap = document.createElement("p");
+  cap.className = "tour-cap";
+  var t = document.createElement("b");
+  t.textContent = s.title;
+  cap.appendChild(t);
+  cap.appendChild(document.createTextNode(s.note));
+
+  b.appendChild(box); b.appendChild(cap);
+  b.addEventListener("click", function () { openLB(i); });
+  rail.appendChild(b);
+});
+
+/* ---- lightbox ---- */
+var lb = document.getElementById("lb");
+var lbImg = document.getElementById("lbImg");
+var lbCount = document.getElementById("lbCount");
+var lbIdx = 0, lastFocus = null;
+
+function renderLB() {
+  lbImg.src = shotURL(lbIdx, false);
+  lbImg.alt = "BMI Calculator — " + SHOTS[lbIdx].title;
+  lbCount.textContent = (lbIdx + 1) + " / " + SHOTS.length + "  ·  " + SHOTS[lbIdx].title;
+}
+function openLB(i) {
+  lastFocus = document.activeElement;
+  lbIdx = i; renderLB();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("lbClose").focus();
+}
+function closeLB() {
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+function step(n) { lbIdx = (lbIdx + n + SHOTS.length) % SHOTS.length; renderLB(); }
+
+document.getElementById("lbClose").addEventListener("click", closeLB);
+document.getElementById("lbPrev").addEventListener("click", function () { step(-1); });
+document.getElementById("lbNext").addEventListener("click", function () { step(1); });
+lb.addEventListener("click", function (e) { if (e.target === lb) closeLB(); });
+document.addEventListener("keydown", function (e) {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+/* ---- scroll reveal + sticky nav border ---- */
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+
+var nav = document.getElementById("nav");
+window.addEventListener("scroll", function () {
+  nav.classList.toggle("is-stuck", window.scrollY > 8);
+}, { passive: true });
+</script>
+</body>
+</html>
